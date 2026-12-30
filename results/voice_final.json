@@ -1,0 +1,267 @@
+{
+ "calls": 28,
+ "answered": 28,
+ "wer_pct": 16.3,
+ "voice_intent_accuracy_pct": 89.3,
+ "transcript_ms": {
+  "p50": 929,
+  "p95": 1130
+ },
+ "first_audio_ms": {
+  "p50": 1150,
+  "p95": 1480
+ },
+ "barge_in_ms": {
+  "n": 10,
+  "p50": 1131,
+  "max": 1233
+ },
+ "concurrency": {
+  "1": {
+   "answered": 1,
+   "p50_ms": 1287,
+   "p95_ms": 1287
+  },
+  "3": {
+   "answered": 3,
+   "p50_ms": 1021,
+   "p95_ms": 1270
+  },
+  "5": {
+   "answered": 5,
+   "p50_ms": 1075,
+   "p95_ms": 1316
+  },
+  "8": {
+   "answered": 8,
+   "p50_ms": 1217,
+   "p95_ms": 1494
+  }
+ },
+ "runs": [
+  {
+   "ref": "hello asha",
+   "gold": "greet",
+   "heard": "low a shaft",
+   "transcript_ms": 1127.5265350000154,
+   "intent": "fallback",
+   "first_audio_ms": 1312.5488100000098
+  },
+  {
+   "ref": "hey there good evening",
+   "gold": "greet",
+   "heard": "pay their good evening",
+   "transcript_ms": 933.2527760000033,
+   "intent": "greet",
+   "first_audio_ms": 985.324067999997
+  },
+  {
+   "ref": "alright bye",
+   "gold": "goodbye",
+   "heard": "all right by",
+   "transcript_ms": 823.6921140000106,
+   "intent": "goodbye",
+   "first_audio_ms": 940.0035660000015
+  },
+  {
+   "ref": "that will be all thank you",
+   "gold": "goodbye",
+   "heard": "that will be all thank you",
+   "transcript_ms": 823.8590640000041,
+   "intent": "goodbye",
+   "first_audio_ms": 939.9349790000144
+  },
+  {
+   "ref": "i want to chat with a real human",
+   "gold": "human_agent",
+   "heard": "i want to chat with a real human",
+   "transcript_ms": 837.7841360000104,
+   "intent": "human_agent",
+   "first_audio_ms": 1164.4476490000102
+  },
+  {
+   "ref": "put me through to your support staff",
+   "gold": "human_agent",
+   "heard": "put me through to your support staff",
+   "transcript_ms": 932.6659340000134,
+   "intent": "human_agent",
+   "first_audio_ms": 1154.0997860000034
+  },
+  {
+   "ref": "pardon me say that again",
+   "gold": "repeat",
+   "heard": "me say that again",
+   "transcript_ms": 825.8746400000092,
+   "intent": "repeat",
+   "first_audio_ms": 975.9861790000031
+  },
+  {
+   "ref": "i could not hear that",
+   "gold": "repeat",
+   "heard": "i could not hear that",
+   "transcript_ms": 1028.8705950000008,
+   "intent": "repeat",
+   "first_audio_ms": 1190.576722000003
+  },
+  {
+   "ref": "actually cancel that",
+   "gold": "cancel",
+   "heard": "actually canceled that",
+   "transcript_ms": 1125.9815490000024,
+   "intent": "repeat",
+   "first_audio_ms": 1263.2739229999997
+  },
+  {
+   "ref": "forget about it",
+   "gold": "cancel",
+   "heard": "forget about it",
+   "transcript_ms": 929.5789370000023,
+   "intent": "cancel",
+   "first_audio_ms": 1079.467808000004
+  },
+  {
+   "ref": "any news on my claim",
+   "gold": "claim_status",
+   "heard": "many news on my claim",
+   "transcript_ms": 1130.618501000015,
+   "intent": "claim_status",
+   "first_audio_ms": 1340.404372000009
+  },
+  {
+   "ref": "track the claim i submitted",
+   "gold": "claim_status",
+   "heard": "track the claim i submitted",
+   "transcript_ms": 934.9084140000059,
+   "intent": "claim_status",
+   "first_audio_ms": 1156.21577200001
+  },
+  {
+   "ref": "has the claim gone through",
+   "gold": "claim_status",
+   "heard": "the claim gone through",
+   "transcript_ms": 828.7993880000073,
+   "intent": "claim_status",
+   "first_audio_ms": 1033.7631130000063
+  },
+  {
+   "ref": "what is the due date for my premium",
+   "gold": "premium_due",
+   "heard": "what is the due date for my premium",
+   "transcript_ms": 839.2106360000042,
+   "intent": "premium_due",
+   "first_audio_ms": 1061.1455640000145
+  },
+  {
+   "ref": "how much is my next payment",
+   "gold": "premium_due",
+   "heard": "how much is my next payment",
+   "transcript_ms": 939.8357350000026,
+   "intent": "premium_due",
+   "first_audio_ms": 1145.680504000012
+  },
+  {
+   "ref": "when does my policy need renewal",
+   "gold": "premium_due",
+   "heard": "one does my policy need renewal",
+   "transcript_ms": 928.6566100000044,
+   "intent": "premium_due",
+   "first_audio_ms": 1098.8498930000078
+  },
+  {
+   "ref": "how to lodge a claim",
+   "gold": "file_claim",
+   "heard": "out to lodge a claim",
+   "transcript_ms": 929.6734780000122,
+   "intent": "file_claim",
+   "first_audio_ms": 1355.1447820000108
+  },
+  {
+   "ref": "i want to apply for a claim",
+   "gold": "file_claim",
+   "heard": "i want to apply for a claim",
+   "transcript_ms": 1125.8307830000122,
+   "intent": "file_claim",
+   "first_audio_ms": 1614.0532410000078
+  },
+  {
+   "ref": "which documents do i submit for reimbursement",
+   "gold": "file_claim",
+   "heard": "which documents do i submit for reimbursement",
+   "transcript_ms": 929.1693790000011,
+   "intent": "file_claim",
+   "first_audio_ms": 1298.6449969999967
+  },
+  {
+   "ref": "which hospitals offer cashless",
+   "gold": "network_hospital",
+   "heard": "hospitals offer cashillis",
+   "transcript_ms": 836.1838270000135,
+   "intent": "network_hospital",
+   "first_audio_ms": 1215.3398240000115
+  },
+  {
+   "ref": "is my nearby hospital covered",
+   "gold": "network_hospital",
+   "heard": "is my nearby hospital cover",
+   "transcript_ms": 1030.6983940000123,
+   "intent": "network_hospital",
+   "first_audio_ms": 1353.9124470000274
+  },
+  {
+   "ref": "find me a hospital in the network",
+   "gold": "network_hospital",
+   "heard": "find me a hospital in the network",
+   "transcript_ms": 1132.7896570000178,
+   "intent": "network_hospital",
+   "first_audio_ms": 1488.491051000011
+  },
+  {
+   "ref": "will it rain tomorrow",
+   "gold": "fallback",
+   "heard": "rain to morrow",
+   "transcript_ms": 1030.42304600001,
+   "intent": "file_claim",
+   "first_audio_ms": 1463.0195999999955
+  },
+  {
+   "ref": "sing me something",
+   "gold": "fallback",
+   "heard": "sing me something",
+   "transcript_ms": 730.666570000011,
+   "intent": "fallback",
+   "first_audio_ms": 869.130852000012
+  },
+  {
+   "ref": "order a pizza",
+   "gold": "fallback",
+   "heard": "order a peats a",
+   "transcript_ms": 929.135088999999,
+   "intent": "fallback",
+   "first_audio_ms": 1089.5177040000021
+  },
+  {
+   "ref": "what is the capital of japan",
+   "gold": "fallback",
+   "heard": "what is the capital of japan",
+   "transcript_ms": 927.9719390000025,
+   "intent": "fallback",
+   "first_audio_ms": 1088.6502440000072
+  },
+  {
+   "ref": "i like my new phone",
+   "gold": "fallback",
+   "heard": "i like my new phone",
+   "transcript_ms": 726.2983069999791,
+   "intent": "fallback",
+   "first_audio_ms": 903.2042309999895
+  },
+  {
+   "ref": "how do i cook rice",
+   "gold": "fallback",
+   "heard": "how do i cook rice",
+   "transcript_ms": 832.1699340000066,
+   "intent": "fallback",
+   "first_audio_ms": 992.7055419999817
+  }
+ ]
+}

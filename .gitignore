@@ -1,0 +1,6 @@
+models/
+__pycache__/
+.pytest_cache/
+.env
+results/turns.jsonl
+nohup.out

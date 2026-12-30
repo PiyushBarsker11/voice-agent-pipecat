@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+httpx
+langgraph
+langchain-core
+langchain-groq
+numpy
+scikit-learn
+sherpa-onnx==1.13.8
+websockets
+pytest

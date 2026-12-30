@@ -1,0 +1,21 @@
+T = {"securelife": {
+ "greet": ["hello there","hey good afternoon","hi asha"],
+ "goodbye": ["okay bye now","thanks that's everything","goodbye and thank you"],
+ "human_agent": ["i would like to speak to an actual person","please transfer me to an agent","let me talk with customer care"],
+ "repeat": ["could you say it again","sorry please repeat","what was that"],
+ "cancel": ["please cancel it","never mind forget that","no leave it"],
+ "claim_status": ["can you check on my claim","is my claim approved yet","what happened to my reimbursement","claim tracking please"],
+ "premium_due": ["when do i need to pay my premium","what is my premium amount","when is renewal due","how much do i owe on my policy"],
+ "file_claim": ["i need to submit a claim","what papers are required to claim","how can i raise a reimbursement request","i got admitted and want to claim the expenses"],
+ "network_hospital": ["any cashless hospitals nearby","is this hospital in your network","show me network hospitals","where can i get treated without paying"],
+ "fallback": ["what is the weather today","tell me a joke","who won the cricket match","can you book me a flight","what is two plus two","play some music"]},
+"freshcart": {
+ "greet": ["hello there","hey good afternoon","hi ravi"],
+ "goodbye": ["okay bye now","thanks that's everything","goodbye and thank you"],
+ "human_agent": ["i would like to speak to an actual person","please transfer me to an agent","let me talk with customer care"],
+ "repeat": ["could you say it again","sorry please repeat","what was that"],
+ "cancel": ["please cancel it","never mind forget that","no leave it"],
+ "order_status": ["has my order shipped","how far is my delivery","i am still waiting for my groceries","track the package please"],
+ "refund": ["the milk was spoiled give my money back","i got the wrong product","one item is missing from my bag","how do i get a refund"],
+ "delivery_slot": ["can i get it delivered tonight","i want to change the delivery timing","which slots are open tomorrow","do you deliver on weekends"],
+ "fallback": ["what is the weather today","tell me a joke","who won the cricket match","can you book me a flight","what is two plus two","play some music"]}}
