@@ -1,48 +1,48 @@
-# VoxGraph: voice bot and chatbot built on LangGraph
+# SecureLife voice assistant (demo)
 
-Customer support bot for two demo clients (health insurance, online grocery), configured by JSON.
+A support chatbot you can talk to. Demo company, demo data.
 
-    mic → WebSocket → speech-to-text → LangGraph → text-to-speech → speaker
-    chat widget → WebSocket → LangGraph → text
+    your voice → Groq Whisper (speech to text) → LangGraph → reply → Piper (text to speech) → speaker
 
-- **LangGraph** runs the conversation, with per-call memory (`app/graph.py`)
-- **sherpa-onnx** does speech-to-text (Zipformer) and text-to-speech (Piper) on CPU (`app/speech.py`)
-- **FastAPI** handles WebSockets, barge-in and the embeddable widget with CSP (`app/server.py`)
-- **LangChain + Groq** optionally answers off-topic questions (`app/llm.py`)
+## Run it
+Needs Python 3.11 to 3.13 (3.12 recommended).
 
-```mermaid
-graph TD
-  start --> understand
-  understand -.-> control & repeat & ask_slot & lookup & answer & fallback
-  control & repeat & ask_slot & lookup & answer & fallback --> remember --> done
-```
-
-## Run
+    python -m venv .venv
+    .venv\Scripts\activate          # Windows
+    source .venv/bin/activate       # Mac or Linux
     pip install -r requirements.txt
-    ./download_models.sh
-    uvicorn app.server:app --port 8000      # http://localhost:8000
-    python -m pytest -q
-    export GROQ_API_KEY=...                  # optional
+    streamlit run app.py
 
-Demo data: claim 1234, policy 5678, order 4321.
+1. Get a free key at https://console.groq.com/keys
+2. Copy `.env.example` to `.env` and paste the key there. Never commit `.env`.
 
-## Measured
-One run on 2 CPU cores, server and load client on the same machine, 400 ms endpointing, no LLM.
-Caller audio is synthetic (the bot's own voice) and test phrases were written by the author.
+The first reply downloads the voice (about 60 MB) once.
 
-| Metric | Result |
+## Cost
+Groq's free plan needs no card. Do not add a payment method and you cannot be billed; when you hit a
+limit, requests fail until it resets. Check your limits in the Groq console. The voice runs on your computer.
+
+## Try saying
+- "What is my claim status?" then "one two three four"
+- "When is my premium due for policy 5678?"
+- "How do I file a claim?"
+- "Say that again" · "Cancel" · "Connect me to a human"
+
+## Files
+| File | What it does |
 |---|---|
-| End of speech to first audio, p50 / p95 (28 calls) | 1150 / 1480 ms |
-| Intent accuracy, text (53 phrases written after tuning) | 88.7% |
-| Intent accuracy through voice (28 insurance calls) | 89.3% |
-| Off-topic phrases rejected | 9 of 12 |
-| Word error rate | 16.3% |
-| Interrupt stop time, p50 (10 trials) | 1131 ms |
-| 8 concurrent calls, p95 first audio | 1494 ms |
+| `bot.py` | LangGraph conversation: routing, lookups, LLM answer, number check |
+| `speech.py` | Speech to text and text to speech |
+| `app.py` | Streamlit page |
+| `test_bot.py` | Tests (`pytest`), no key needed |
 
-Reproduce with `python -m bench.eval_intents` and `bench/run.sh name 0.4`.
+## How to explain it
+1. **Flow:** `route` reads the sentence and picks one node. `pending` remembers that we asked for a number.
+2. **Memory:** the checkpointer keeps one memory per browser session, so users do not mix.
+3. **No made-up figures:** amounts and dates come from data, and an LLM reply with an unknown number is replaced.
+4. **Unclear audio:** Whisper's confidence scores are checked, and the bot asks again instead of guessing.
+5. **Failures:** automatic retries, then a backup model, then a polite message.
 
 ## Limits
-The LLM path is tested with a fake model only, never against Groq. No telephony, no real client data,
-mock business API with no caller authentication, microphone page not tested in a real browser.
-Conversation memory is in-process, so it is lost on restart and not shared between servers.
+Press-to-talk, not a live phone call: no interrupting the bot. Routing uses keywords, so unusual wording
+goes to the LLM. English only. No caller verification, so never connect it to real customer data.
